@@ -1,0 +1,4 @@
+2026-05-16 06:42:07.288 +03:00 [INF] Starting SmartLabeler API
+2026-05-16 06:50:44.932 +03:00 [INF] AI POST api/Model/predict/1003 (url=https://localhost:7227/uploads/images/5b5b3d03-c476-4ff3-9fc2-5a13e2693422.jpg)
+2026-05-16 07:03:11.542 +03:00 [INF] Starting SmartLabeler API
+2026-05-16 07:04:21.230 +03:00 [INF] AI POST api/Model/retrain (images=1, numClasses=1)

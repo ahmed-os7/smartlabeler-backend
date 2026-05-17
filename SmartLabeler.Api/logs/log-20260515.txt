@@ -1,0 +1,19 @@
+2026-05-15 22:14:16.530 +03:00 [INF] Starting SmartLabeler API
+2026-05-15 22:27:27.806 +03:00 [INF] Starting SmartLabeler API
+2026-05-15 23:01:28.874 +03:00 [INF] Starting SmartLabeler API
+2026-05-15 23:01:55.591 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-05-15 23:07:41.077 +03:00 [ERR] GetMetrics failed
+System.InvalidOperationException: The property 'ModelInfo.Id' has a temporary value while attempting to change the entity's state to 'Modified'. Either set a permanent value explicitly, or ensure that the database is configured to generate values for this property.
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntityEntry.SetEntityState(EntityState oldState, EntityState newState, Boolean acceptChanges, Boolean modifyProperties)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.InternalEntityEntry.SetEntityState(EntityState entityState, Boolean acceptChanges, Boolean modifyProperties, Nullable`1 forceStateWhenUnknownKey, Nullable`1 fallbackState)
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.SetEntityState(InternalEntityEntry entry, EntityState entityState)
+   at Microsoft.EntityFrameworkCore.Internal.InternalDbSet`1.Update(TEntity entity)
+   at SmartLabeler.Infrastructure.Persistence.Repositories.GenericRepository`1.Update(T entity) in D:\SmartLabeler\Infrastructure\SmartLabeler.Infrastructure.Persistence\Repositories\GenericRepository.cs:line 39
+   at SmartLabeler.Core.Service.Implementations.ModelService.GetModelMetricsAsync() in D:\SmartLabeler\Core\SmartLabeler.Core.Service\Implementations\ModelService.cs:line 157
+2026-05-15 23:07:41.479 +03:00 [INF] AI POST api/Model/uncertain-images (images=2)
+2026-05-15 23:07:42.098 +03:00 [INF] AI POST api/Model/retrain (images=1, numClasses=10)
+2026-05-15 23:10:45.642 +03:00 [INF] Starting SmartLabeler API
+2026-05-15 23:10:45.952 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-05-15 23:12:18.482 +03:00 [INF] AI POST api/Model/predict/3 (url=https://picsum.photos/seed/predict-final/300/300.jpg)
+2026-05-15 23:15:00.360 +03:00 [INF] Starting SmartLabeler API
+2026-05-15 23:16:00.201 +03:00 [INF] Starting SmartLabeler API

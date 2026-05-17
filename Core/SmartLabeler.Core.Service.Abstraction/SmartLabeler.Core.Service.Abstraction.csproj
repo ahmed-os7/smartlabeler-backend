@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartLabeler.Core.Domain\SmartLabeler.Core.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\SmartLabeler.Shared.DTOs\SmartLabeler.Shared.DTOs.csproj" />
+    <ProjectReference Include="..\..\Shared\SmartLabeler.Shared.Responses\SmartLabeler.Shared.Responses.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

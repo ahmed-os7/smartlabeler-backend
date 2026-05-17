@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartLabeler.Core.Service.Abstraction\SmartLabeler.Core.Service.Abstraction.csproj" />
+    <ProjectReference Include="..\SmartLabeler.Core.Domain\SmartLabeler.Core.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\SmartLabeler.Shared.Helpers\SmartLabeler.Shared.Helpers.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.16.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.*" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+2026-05-08 14:20:23.641 +03:00 [INF] Starting SmartLabeler API
+2026-05-08 14:34:13.579 +03:00 [INF] Starting SmartLabeler API
+2026-05-08 14:44:41.555 +03:00 [INF] Starting SmartLabeler API
+2026-05-08 14:45:06.846 +03:00 [ERR] Failed to send email to contact.elbana@gmail.com
+System.ArgumentException: The host name cannot be empty. (Parameter 'host')
+   at MailKit.Net.Smtp.SmtpClient.ValidateArguments(String host, Int32 port)
+   at MailKit.Net.Smtp.SmtpClient.ConnectAsync(String host, Int32 port, SecureSocketOptions options, CancellationToken cancellationToken)
+   at SmartLabeler.Core.Service.Implementations.EmailService.SendEmailAsync(String toEmail, String subject, String body) in D:\SmartLabeler\Core\SmartLabeler.Core.Service\Implementations\EmailService.cs:line 37
+2026-05-08 14:46:30.149 +03:00 [INF] Starting SmartLabeler API
+2026-05-08 15:57:17.215 +03:00 [INF] Starting SmartLabeler API
+2026-05-08 15:59:19.403 +03:00 [INF] Starting SmartLabeler API
+2026-05-08 16:00:39.074 +03:00 [INF] Starting SmartLabeler API
+2026-05-08 17:31:37.732 +03:00 [INF] Starting SmartLabeler API

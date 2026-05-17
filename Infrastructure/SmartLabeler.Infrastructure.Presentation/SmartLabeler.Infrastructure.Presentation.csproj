@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\SmartLabeler.Core.Service.Abstraction\SmartLabeler.Core.Service.Abstraction.csproj" />
+    <ProjectReference Include="..\..\Shared\SmartLabeler.Shared.Responses\SmartLabeler.Shared.Responses.csproj" />
+    <ProjectReference Include="..\..\Shared\SmartLabeler.Shared.Exceptions\SmartLabeler.Shared.Exceptions.csproj" />
+    <ProjectReference Include="..\SmartLabeler.Infrastructure.Persistence\SmartLabeler.Infrastructure.Persistence.csproj" />
+    <ProjectReference Include="..\..\Core\SmartLabeler.Core.Service\SmartLabeler.Core.Service.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.16.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.*" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
