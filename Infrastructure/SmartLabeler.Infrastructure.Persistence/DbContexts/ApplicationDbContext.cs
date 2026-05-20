@@ -15,6 +15,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Label> Labels { get; set; }
     public DbSet<ModelInfo> ModelInfos { get; set; }
     public DbSet<PredictionHistory> PredictionHistories { get; set; }
+
+    public DbSet<UncertainPrediction> UncertainPredictions { get; set; }
+
     public DbSet<TrainingJob> TrainingJobs { get; set; }
     public DbSet<Settings> Settings { get; set; }
     public DbSet<PasswordResetOtp> PasswordResetOtps { get; set; }
@@ -27,6 +30,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<Image>().HasQueryFilter(x => !x.IsDeleted);
         builder.Entity<Label>().HasQueryFilter(x => !x.IsDeleted);
         builder.Entity<PredictionHistory>().HasQueryFilter(x => !x.IsDeleted);
+        builder.Entity<UncertainPrediction>().HasQueryFilter(x => !x.IsDeleted);
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

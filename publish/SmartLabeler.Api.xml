@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SmartLabeler.Api</name>
+    </assembly>
+    <members>
+        <member name="T:SmartLabeler.Api.Controllers.ModelController">
+            <summary>
+            AI Model integration. All request/response shapes mirror the upstream
+            SmartLabeler ML service contract exactly.
+            </summary>
+        </member>
+        <member name="M:SmartLabeler.Api.Controllers.ModelController.Predict(System.Int32,SmartLabeler.Shared.DTOs.Ai.AiPredictRequest)">
+            <summary>Predicts a label for an image using the upstream AI service.</summary>
+        </member>
+        <member name="M:SmartLabeler.Api.Controllers.ModelController.Retrain(SmartLabeler.Shared.DTOs.Ai.AiRetrainRequest)">
+            <summary>Triggers an upstream retraining run using the provided labeled images.</summary>
+        </member>
+        <member name="M:SmartLabeler.Api.Controllers.ModelController.UncertainImages(SmartLabeler.Shared.DTOs.Ai.AiEntropyRequest)">
+            <summary>Ranks the provided images by entropy and returns the most uncertain ones.</summary>
+        </member>
+        <member name="M:SmartLabeler.Api.Controllers.ModelController.GetStatus">
+            <summary>Returns the upstream AI service health/status.</summary>
+        </member>
+        <member name="M:SmartLabeler.Api.Controllers.ModelController.GetMetrics">
+            <summary>Returns current model performance metrics.</summary>
+        </member>
+        <member name="M:SmartLabeler.Api.Controllers.ModelController.GetVersion">
+            <summary>Returns the currently deployed model version metadata.</summary>
+        </member>
+        <member name="T:SmartLabeler.Api.Controllers.SystemController">
+            <summary>
+            System Health and Maintenance Management
+            </summary>
+        </member>
+    </members>
+</doc>

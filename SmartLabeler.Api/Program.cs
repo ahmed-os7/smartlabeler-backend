@@ -23,6 +23,21 @@ builder.Host.UseSerilog();
 #region Services
 
 builder.Services.AddControllers();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy
+            .SetIsOriginAllowed(origin =>
+                origin == "http://localhost:5173" ||
+                origin == "http://127.0.0.1:5173" ||
+                origin == "https://smartlabeler.vercel.app" ||
+                origin.EndsWith(".vercel.app")
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 
 builder.Services.AddEndpointsApiExplorer();
 
@@ -98,6 +113,9 @@ app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 
+app.UseCors("AllowFrontend");
+
+
 app.UseAuthentication();
 
 app.UseAuthorization();
@@ -125,4 +143,4 @@ catch (Exception ex)
 finally
 {
     Log.CloseAndFlush();
-}
+}  

@@ -112,19 +112,52 @@ public class ModelService : IModelService
     }
 
     public async Task<ApiResponse<AiEntropyResponse>> GetUncertainImagesAsync(AiEntropyRequest request)
+{
+    try
     {
-        try
+        var aiResponse = await _aiModelService.GetUncertainImagesAsync(request);
+
+        var batchKey = DateTime.UtcNow.ToString("yyyyMMddHHmmss");
+
+        foreach (var selected in aiResponse.SelectedImages)
         {
-            var aiResponse = await _aiModelService.GetUncertainImagesAsync(request);
-            return ApiResponse<AiEntropyResponse>.Success(aiResponse,
-                $"Returned {aiResponse.SelectedImages.Count} uncertain image(s).");
+            if (!int.TryParse(selected.ImageId, out var imageId))
+                continue;
+
+            var exists = (await _unitOfWork.Repository<UncertainPrediction>().GetAllAsync())
+                .Any(x => x.ImageId == imageId && !x.IsResolved);
+
+            if (exists)
+                continue;
+
+            var uncertainRecord = new UncertainPrediction
+            {
+                ImageId = imageId,
+                BatchKey = batchKey,
+                PredictedLabel = string.Empty,
+                Confidence = 0,
+                EntropyScore = selected.EntropyScore,
+                UncertaintyScore = selected.EntropyScore,
+                ModelVersion = string.Empty,
+                IsResolved = false
+            };
+
+            await _unitOfWork.Repository<UncertainPrediction>().AddAsync(uncertainRecord);
         }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Uncertain-images failed (images={Count})", request.Images.Count);
-            return ApiResponse<AiEntropyResponse>.Fail($"Failed to retrieve uncertain images: {ex.Message}");
-        }
+
+        await _unitOfWork.SaveChangesAsync();
+
+        return ApiResponse<AiEntropyResponse>.Success(
+            aiResponse,
+            $"Returned and saved {aiResponse.SelectedImages.Count} uncertain image(s)."
+        );
     }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Uncertain-images failed (images={Count})", request.Images.Count);
+        return ApiResponse<AiEntropyResponse>.Fail($"Failed to retrieve uncertain images: {ex.Message}");
+    }
+}
 
     public async Task<ApiResponse<AiStatusResponse>> GetModelStatusAsync()
     {
@@ -205,4 +238,32 @@ public class ModelService : IModelService
             return ApiResponse<IEnumerable<PredictionDto>>.Fail($"Failed to retrieve predictions: {ex.Message}");
         }
     }
+
+    public async Task<ApiResponse<IEnumerable<UncertainPrediction>>> GetSavedUncertainPredictionsAsync()
+{
+    try
+    {
+        var uncertainPredictions = await _unitOfWork
+            .Repository<UncertainPrediction>()
+            .GetAllAsync();
+
+        var activeUncertain = uncertainPredictions
+            .Where(x => !x.IsResolved)
+            .OrderByDescending(x => x.CreatedAt)
+            .ToList();
+
+        return ApiResponse<IEnumerable<UncertainPrediction>>.Success(
+            activeUncertain,
+            "Saved uncertain predictions retrieved successfully."
+        );
+    }
+    catch (Exception ex)
+    {
+        _logger.LogError(ex, "Failed to retrieve saved uncertain predictions.");
+
+        return ApiResponse<IEnumerable<UncertainPrediction>>.Fail(
+            $"Failed to retrieve saved uncertain predictions: {ex.Message}"
+        );
+    }
+}
 }

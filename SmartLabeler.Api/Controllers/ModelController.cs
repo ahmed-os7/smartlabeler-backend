@@ -77,4 +77,23 @@ public class ModelController : ControllerBase
         var result = await _modelService.GetModelVersionAsync();
         return Ok(result);
     }
+
+    /// <summary>Returns stored prediction history from the database.</summary>
+[HttpGet("predictions")]
+[ProducesResponseType(StatusCodes.Status200OK)]
+public async Task<IActionResult> GetPredictions()
+{
+    var result = await _modelService.GetPredictionsAsync();
+    return Ok(result);
+}
+
+
+/// <summary>Returns saved uncertain predictions from the database.</summary>
+[HttpGet("saved-uncertain")]
+[ProducesResponseType(StatusCodes.Status200OK)]
+public async Task<IActionResult> GetSavedUncertain()
+{
+    var result = await _modelService.GetSavedUncertainPredictionsAsync();
+    return Ok(result);
+}
 }

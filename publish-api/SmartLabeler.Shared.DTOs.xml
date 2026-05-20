@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SmartLabeler.Shared.DTOs</name>
+    </assembly>
+    <members>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiEntropyRequest">
+            <summary>
+            Request body for POST /api/Model/uncertain-images. Mirrors EntropyRequest.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiEntropyResponse">
+            <summary>
+            Response from POST /api/Model/uncertain-images.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiImageItem">
+            <summary>
+            One image inside <see cref="T:SmartLabeler.Shared.DTOs.Ai.AiEntropyRequest"/>. Mirrors ImageItem.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiLabelItem">
+            <summary>
+            One labeled image inside <see cref="T:SmartLabeler.Shared.DTOs.Ai.AiRetrainRequest"/>. Mirrors LabelItem.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiMetricsResponse">
+            <summary>
+            Response from GET /api/Model/metrics. Example: { "accuracy": 0.85, "labeled_count": 100 }.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiPredictRequest">
+            <summary>
+            Request body for POST /api/Model/predict/{imageId}.
+            Mirrors the HF Space PredictRequest schema exactly.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiPredictResponse">
+            <summary>
+            Response body returned by POST /api/Model/predict/{imageId}.
+            Shape verified against the live HF Space endpoint.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiRetrainRequest">
+            <summary>
+            Request body for POST /api/Model/retrain. Mirrors RetrainRequest.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiRetrainResponse">
+            <summary>
+            Response from POST /api/Model/retrain. Example payload:
+            { "status": "success", "message": "Retrained on N images." }
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiSelectedImage">
+            <summary>
+            One entry inside <see cref="P:SmartLabeler.Shared.DTOs.Ai.AiEntropyResponse.SelectedImages"/>.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiStatusResponse">
+            <summary>
+            Response from GET /api/Model/status. Example: { "status": "online", "device": "cpu" }.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Ai.AiVersionResponse">
+            <summary>
+            Response from GET /api/Model/version. Example: { "version": "1.0", "model": "ResNet-18 Active Learning" }.
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Models.AiModelSettings">
+            <summary>
+            Strongly-typed options for the AI integration service.
+            Bound from the "AIModelSettings" section in appsettings.json.
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.AiModelSettings.BaseUrl">
+            <summary>
+            Base URL of the AI / ML service.
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.AiModelSettings.TimeoutSeconds">
+            <summary>
+            HTTP request timeout (in seconds) for outbound calls to the AI service.
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.AiModelSettings.ConfidenceThreshold">
+            <summary>
+            Predictions below this confidence are flagged as uncertain (active learning).
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.AiModelSettings.EntropyThreshold">
+            <summary>
+            Predictions above this entropy are flagged as uncertain (active learning).
+            </summary>
+        </member>
+        <member name="T:SmartLabeler.Shared.DTOs.Models.PredictionDto">
+            <summary>
+            Data transfer object for AI prediction results
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.PredictionDto.ImageId">
+            <summary>
+            ID of the associated image
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.PredictionDto.PredictedLabel">
+            <summary>
+            The label predicted by the AI model
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.PredictionDto.ConfidenceScore">
+            <summary>
+            Probability score of the prediction (0.0 to 1.0)
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.PredictionDto.Entropy">
+            <summary>
+            Calculated entropy of the prediction distribution
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.PredictionDto.UncertaintyScore">
+            <summary>
+            Uncertainty score used for active learning selection
+            </summary>
+        </member>
+        <member name="P:SmartLabeler.Shared.DTOs.Models.PredictionDto.ModelVersion">
+            <summary>
+            Version of the model that generated this prediction
+            </summary>
+        </member>
+    </members>
+</doc>

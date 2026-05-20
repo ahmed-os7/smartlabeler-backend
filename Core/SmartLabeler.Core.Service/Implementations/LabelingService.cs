@@ -5,7 +5,7 @@ using SmartLabeler.Shared.DTOs.Labels;
 using SmartLabeler.Shared.DTOs.Images;
 using SmartLabeler.Shared.Responses.ApiResponses;
 using Microsoft.EntityFrameworkCore;
-
+using System.Text;
 using Microsoft.AspNetCore.Http;
 // ... (I will preserve other usings) ...
 
@@ -132,4 +132,51 @@ public class LabelingService : ILabelingService
 
         return ApiResponse<IEnumerable<LabelHistoryDto>>.Success(historyDtos, "Label history retrieved successfully.");
     }
+
+public async Task<byte[]> ExportLabelsCsvAsync()
+{
+    var labels = await _labelRepository.GetAllAsync();
+
+    var rows = labels
+        .Where(x => !x.IsDeleted)
+        .OrderByDescending(x => x.CreatedAt)
+        .Select(x => new
+        {
+            LabelId = x.Id,
+            ImageId = x.ImageId,
+            ImageName = x.Image != null ? x.Image.OriginalFileName : "",
+            Annotation = x.Annotation,
+            Metadata = x.Metadata,
+            UserId = x.UserId,
+            CreatedAt = x.CreatedAt
+        })
+        .ToList();
+
+    var csv = new StringBuilder();
+
+    csv.AppendLine("LabelId,ImageId,ImageName,Annotation,Metadata,UserId,CreatedAt");
+
+    foreach (var row in rows)
+    {
+        csv.AppendLine(
+            $"{row.LabelId}," +
+            $"{row.ImageId}," +
+            $"\"{EscapeCsv(row.ImageName)}\"," +
+            $"\"{EscapeCsv(row.Annotation)}\"," +
+            $"\"{EscapeCsv(row.Metadata)}\"," +
+            $"\"{EscapeCsv(row.UserId)}\"," +
+            $"\"{row.CreatedAt:yyyy-MM-dd HH:mm:ss}\""
+        );
+    }
+
+    return Encoding.UTF8.GetBytes(csv.ToString());
+}
+
+private static string EscapeCsv(string? value)
+{
+    if (string.IsNullOrWhiteSpace(value))
+        return string.Empty;
+
+    return value.Replace("\"", "\"\"");
+}
 }

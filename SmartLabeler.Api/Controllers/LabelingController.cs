@@ -76,4 +76,18 @@ public class LabelingController : ControllerBase
         var result = await _labelingService.GetLabelingHistoryAsync(userId);
         return Ok(result);
     }
+
+[HttpGet("export-csv")]
+[ProducesResponseType(StatusCodes.Status200OK)]
+public async Task<IActionResult> ExportCsv()
+{
+    var bytes = await _labelingService.ExportLabelsCsvAsync();
+
+    return File(
+        bytes,
+        "text/csv",
+        $"labels-{DateTime.UtcNow:yyyyMMddHHmmss}.csv"
+    );
+}
+
 }

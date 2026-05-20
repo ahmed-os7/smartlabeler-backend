@@ -1,0 +1,10 @@
+2026-05-19 22:13:17.243 +03:00 [INF] Starting SmartLabeler API
+2026-05-19 22:17:19.719 +03:00 [INF] Starting SmartLabeler API
+2026-05-19 22:19:30.124 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-05-19 22:35:52.760 +03:00 [INF] Starting SmartLabeler API
+2026-05-19 22:36:03.695 +03:00 [INF] Starting SmartLabeler API
+2026-05-19 22:36:34.480 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-05-19 23:19:01.460 +03:00 [INF] Starting SmartLabeler API
+2026-05-19 23:20:10.462 +03:00 [WRN] Failed to determine the https port for redirect.
+2026-05-19 23:51:41.502 +03:00 [INF] Starting SmartLabeler API
+2026-05-19 23:52:21.147 +03:00 [WRN] Failed to determine the https port for redirect.

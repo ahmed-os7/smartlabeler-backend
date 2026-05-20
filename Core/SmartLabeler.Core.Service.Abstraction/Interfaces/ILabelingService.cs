@@ -11,4 +11,6 @@ public interface ILabelingService
     Task<ApiResponse<bool>> UpdateLabelAsync(int imageId, SubmitLabelDto updateDto, string userId);
     Task<ApiResponse<bool>> DeleteLabelAsync(int imageId, string userId);
     Task<ApiResponse<IEnumerable<LabelHistoryDto>>> GetLabelingHistoryAsync(string userId);
+
+    Task<byte[]> ExportLabelsCsvAsync();
 }

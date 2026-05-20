@@ -1,7 +1,7 @@
 using SmartLabeler.Shared.DTOs.Ai;
 using SmartLabeler.Shared.DTOs.Models;
 using SmartLabeler.Shared.Responses.ApiResponses;
-
+using SmartLabeler.Core.Domain.Entities;
 namespace SmartLabeler.Core.Service.Abstraction.Interfaces;
 
 public interface IModelService
@@ -19,4 +19,7 @@ public interface IModelService
     Task<ApiResponse<AiVersionResponse>> GetModelVersionAsync();
 
     Task<ApiResponse<IEnumerable<PredictionDto>>> GetPredictionsAsync();
+
+    Task<ApiResponse<IEnumerable<UncertainPrediction>>> GetSavedUncertainPredictionsAsync();     
+
 }
