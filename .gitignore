@@ -6,3 +6,10 @@ obj/
 *.suo
 *.cache
 *.log
+publish/
+publish-api/
+*.zip
+build_output.txt
+bin/
+obj/
+.vs/
